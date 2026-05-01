@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gender & Age Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1>Gender & Age Detection</h1>
+      <p>Detect age and gender using image upload or live webcam</p>
+    </header>
+
+    <main class="card">
+      <section class="controls">
+        <button id="imageBtn" class="btn primary">Upload Image</button>
+        <button id="webcamBtn" class="btn success">Open Webcam</button>
+        <input type="file" id="imageInput" accept="image/*" hidden />
+      </section>
+
+      <section class="viewer">
+        <div class="canvas-wrap">
+          <video id="video" autoplay playsinline hidden></video>
+          <canvas id="canvas"></canvas>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="captureBtn" class="btn warn" hidden>Capture Frame</button>
+      </section>
+
+      <section class="results">
+        <h3>Prediction Results</h3>
+        <div id="resultBox" class="result-box">
+          No predictions yet.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
